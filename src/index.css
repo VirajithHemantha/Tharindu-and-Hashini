@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@200;300;400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Serif+Sinhala:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Great Vibes", cursive;
+  --font-elegant: "Cormorant Garamond", serif;
+  /* Sinhala text: falls back to the system Sinhala font if the web font is slow */
+  --font-sinhala: "Noto Serif Sinhala", "Iskoola Pota", serif;
+
+  /* White & gold palette */
+  --color-gold: #A88532;
+  --color-gold-deep: #7A5C1E;
+  --color-ink: #574626;
+  --color-ivory: #FFFEFB;
+
+  --color-brand-gold: #555555;
+  --color-brand-gold-light: #AAAAAA;
+  --color-brand-gold-deep: #222222;
+  
+  --color-brand-primary: #000000; /* Steel Blue */
+  --color-brand-primary-light: #999999; /* Light Steel Blue */
+  --color-brand-primary-deep: #000000; /* Dark Steel Blue / Midnight Blue */
+  --color-brand-primary-muted: #666666; /* Cadet Blue (Muted Steel) */
+  
+  --color-brand-champagne: #F5F5F5; /* Light Blue-Ivory */
+  --color-brand-ivory: #111111; /* Soft Blue-Ivory */
+  --color-brand-pink: #000000; /* Accent Red */
+  --color-brand-white: #111111;
+  --color-brand-accent: #333333; /* Steel Blue Accent */
+  --color-brand-dark: #000000; /* Navy Blue */
+
+  /* Church Theme */
+  --color-church-primary: #8F9779;
+  --color-church-light: #C0C8AD;
+  --color-church-bg: #F4F6F0;
+  
+  /* Poruwa Theme */
+  --color-poruwa-primary: #A0A0A0;
+  --color-poruwa-light: #F3E5AB;
+  --color-poruwa-bg: #FDFBF7;
+
+  /* Homecoming Theme */
+  --color-homecoming-primary: #800020;
+  --color-homecoming-light: #A34A58;
+  --color-homecoming-bg: #FAF5F6;
+
+  /* Oldmoney Theme for Story */
+  --color-oldmoney-cream: #111111;
+  --color-oldmoney-brown: #000000;
+  --color-oldmoney-olive: #000000;
+  --color-oldmoney-taupe: #666666;
+}
+
+@layer base {
+  body {
+  @apply bg-white text-gray-800 antialiased;
+}
+
+
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/40 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-gold-deep via-brand-gold to-brand-gold-deep;
+  }
+
+  .border-gold {
+    @apply border border-brand-gold/30;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  /* Soft light behind text that sits directly on the background video */
+  .halo {
+    text-shadow: 0 0 18px #fff, 0 0 8px #fff;
+  }
+
+  /* Ivory paper card with a double gold rule */
+  .paper {
+    background: linear-gradient(160deg, rgba(255, 253, 248, 0.94), rgba(252, 246, 233, 0.9));
+    border: 1px solid rgba(168, 133, 50, 0.45);
+    box-shadow:
+      inset 0 0 0 6px rgba(255, 253, 248, 0.9),
+      inset 0 0 0 7px rgba(168, 133, 50, 0.28),
+      0 24px 60px -20px rgba(122, 92, 30, 0.35);
+  }
+
+  .btn-gold {
+    background: linear-gradient(110deg, #8C6A22, #B8953F 35%, #E8D08C 50%, #B8953F 65%, #8C6A22);
+    background-size: 220% 100%;
+    color: #2E2208;
+    box-shadow: 0 10px 24px -10px rgba(122, 92, 30, 0.7);
+    transition: background-position 0.7s ease, transform 0.2s ease;
+  }
+
+  .btn-gold:hover:not(:disabled) {
+    background-position: 100% 0;
+    transform: translateY(-2px);
+  }
+
+  /* Notebook lines for the wishes letter */
+  .ruled {
+    line-height: 32px;
+    background-image: repeating-linear-gradient(transparent 0 31px, rgba(168, 133, 50, 0.3) 31px 32px);
+    background-attachment: local;
+  }
+}
+
+.wax-seal {
+  background: radial-gradient(circle at 30% 30%, #333333, #111111, #000000);
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.4),
+    inset -3px -3px 8px rgba(0, 0, 0, 0.3),
+    inset 3px 3px 8px rgba(0,0,0, 0.6);
+  border: 1px solid rgba(0,0,0, 0.4);
+}
+
+/* Photo butterfly: two wing halves hinged at the body */
+.butterfly {
+  display: flex;
+  perspective: 220px;
+  transform: rotateX(35deg);
+  transform-style: preserve-3d;
+}
+
+.butterfly-wing {
+  animation: wing-left 0.32s ease-in-out infinite alternate;
+}
+
+.butterfly-wing-left {
+  transform-origin: right center;
+}
+
+.butterfly-wing-right {
+  transform-origin: left center;
+  animation-name: wing-right;
+}
+
+@keyframes wing-left {
+  from { transform: rotateY(-8deg); }
+  to { transform: rotateY(72deg); }
+}
+
+@keyframes wing-right {
+  from { transform: rotateY(8deg); }
+  to { transform: rotateY(-72deg); }
+}
+
+/* Diagonal light that sweeps across the invitation card every few seconds */
+.card-glint {
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 35%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.85) 45%, rgba(255, 244, 201, 0.6) 55%, transparent);
+  transform: translateX(-150%) skewX(-15deg);
+  animation: card-glint 7s ease-in-out infinite;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+@keyframes card-glint {
+  0%, 60% { transform: translateX(-150%) skewX(-15deg); }
+  100% { transform: translateX(420%) skewX(-15deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-glint, .butterfly-wing { animation: none; }
+}
+
+.sakura-petal {
+  pointer-events: none;
+  position: fixed;
+  z-index: 50;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-brand-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-primary-muted);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-primary);
+}
