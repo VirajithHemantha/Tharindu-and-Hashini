@@ -33,13 +33,7 @@ The script creates these tabs automatically, with formatted headers:
    - Execute as: **Me**
    - Who has access: **Anyone**
 5. Copy the Web app URL ending in `/exec`.
-6. Add it as `VITE_GOOGLE_SCRIPT_URL`:
-   - locally in `.env`
-   - on Vercel: **Settings → Environment Variables**, then redeploy.
-
-```env
-VITE_GOOGLE_SCRIPT_URL="https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec"
-```
+6. Paste it into `GOOGLE_SCRIPT_URL` in `src/googleSheets.ts` (already set to the live script).
 
 If you change `code.gs` later, use **Deploy → Manage deployments → Edit → New version**
 so the same `/exec` URL keeps working.

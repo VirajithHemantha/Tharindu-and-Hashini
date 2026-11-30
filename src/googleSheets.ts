@@ -4,17 +4,12 @@ type SheetPayload = Record<string, string | number>;
 
 // Apps Script Web App "/exec" URL (see google-apps-script/code.gs).
 // Writes to https://docs.google.com/spreadsheets/d/1rUwwDp-wdimsDfpBfqaI6lD2GUNa9nmwE-Bur2EgASo
-//
-// Set VITE_GOOGLE_SCRIPT_URL in .env (local) and in Vercel → Settings → Environment Variables,
-// or paste the URL into GOOGLE_SCRIPT_URL_FALLBACK below.
-const GOOGLE_SCRIPT_URL_FALLBACK = '';
-
-const GOOGLE_SCRIPT_URL: string =
-  (import.meta.env.VITE_GOOGLE_SCRIPT_URL as string | undefined)?.trim() || GOOGLE_SCRIPT_URL_FALLBACK;
+const GOOGLE_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbxbQVvKAy2td8FeW7OtAWoDlMVhUTKsuc3EtykHUcjHuPzMCFDJ3GF3_RTTsjIlDP-0/exec';
 
 export async function submitToGoogleSheet(sheet: SheetName, payload: SheetPayload): Promise<void> {
   if (!GOOGLE_SCRIPT_URL) {
-    throw new Error('Google Sheets is not connected: set VITE_GOOGLE_SCRIPT_URL');
+    throw new Error('Google Sheets is not connected: missing GOOGLE_SCRIPT_URL');
   }
 
   const body = new URLSearchParams();
