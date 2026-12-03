@@ -1,13 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@200;300;400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Serif+Sinhala:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@200;300;400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Abhaya+Libre:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", serif;
-  --font-sans: "Inter", sans-serif;
-  --font-display: "Great Vibes", cursive;
-  --font-elegant: "Cormorant Garamond", serif;
-  /* Sinhala text: falls back to the system Sinhala font if the web font is slow */
-  --font-sinhala: "Noto Serif Sinhala", "Iskoola Pota", serif;
+  --font-serif: "Playfair Display", "Abhaya Libre", serif;
+  --font-sans: "Inter", "Abhaya Libre", sans-serif;
+  --font-display: "Great Vibes", "Abhaya Libre", cursive;
+  --font-elegant: "Cormorant Garamond", "Abhaya Libre", serif;
+  /* Sinhala text (same font as the reference invite). It is also the fallback in the
+     stacks above, so Sinhala letters inside English-styled text use it too. */
+  --font-sinhala: "Abhaya Libre", "Iskoola Pota", serif;
 
   /* White & gold palette */
   --color-gold: #A88532;
@@ -206,4 +207,29 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-brand-primary);
+}
+/* Gallery marquee (infinite horizontal scroll with faded edges) */
+.gallery-marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.gallery-track {
+  animation: gallery-scroll 15s linear infinite;
+  will-change: transform;
+}
+
+.gallery-marquee:hover .gallery-track,
+.gallery-marquee:focus-within .gallery-track {
+  animation-play-state: paused;
+}
+
+@keyframes gallery-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-25%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-track { animation: none; }
+  .gallery-marquee { overflow-x: auto; }
 }

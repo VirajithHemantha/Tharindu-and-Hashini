@@ -4,8 +4,9 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Reveal, SectionHeading } from './Ornaments';
 import { COUPLE_NAMES } from '../weddingConfig';
 
-// Optimised copies of the photos in public/1 (1080 × 1440, portrait).
-const PHOTOS = ['01', '02', '03', '04', '05', '06'].map((n) => `/gallery/${n}.jpg`);
+const PHOTOS = ['06.jpg', 'IMG_7918.jpeg', 'IMG_7959.jpeg'].map((n) => `/gallery/${n}`);
+// Repeated 4× (track slides by one quarter) so the loop stays seamless even on wide screens.
+const TRACK = [...PHOTOS, ...PHOTOS, ...PHOTOS, ...PHOTOS];
 
 export const Gallery: React.FC = () => {
   const [open, setOpen] = useState<number | null>(null);
@@ -31,30 +32,39 @@ export const Gallery: React.FC = () => {
     <section id="gallery" aria-label="Gallery" className="relative py-24 sm:py-32 px-5 overflow-hidden">
       <SectionHeading eyebrow="Moments together" title="Our Gallery" si="අපගේ මතක" />
 
-      <div className="mx-auto max-w-4xl grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
-        {PHOTOS.map((src, i) => (
-          <Reveal key={src} delay={(i % 3) * 0.1} className={i % 2 === 1 ? 'md:mt-8' : ''}>
-            <button
-              type="button"
-              onClick={() => setOpen(i)}
-              aria-label={`Open photo ${i + 1} of ${PHOTOS.length}`}
-              className="group block w-full rounded-2xl p-[2px] bg-[linear-gradient(135deg,#F6E7B4,#B8923C_30%,#FFF3CF_55%,#A88532_80%)] shadow-[0_18px_40px_-18px_rgba(122,92,30,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep focus-visible:ring-offset-2"
-            >
-              <span className="block overflow-hidden rounded-[0.9rem] bg-ivory p-1.5 sm:p-2">
-                <span className="block overflow-hidden rounded-xl aspect-[3/4]">
+      {/* Infinite auto-scrolling strip: the list is repeated 4× and the track
+          slides by one quarter, so the loop is seamless. Hover pauses it. */}
+      <Reveal>
+        <div className="gallery-marquee relative -mx-5 flex overflow-x-hidden py-4">
+          <div className="gallery-track flex shrink-0 gap-6 md:gap-10 pr-6 md:pr-10">
+            {TRACK.map((src, k) => {
+              const i = k % PHOTOS.length;
+              const isCopy = k >= PHOTOS.length;
+              return (
+                <button
+                  key={`${src}-${k}`}
+                  type="button"
+                  onClick={() => setOpen(i)}
+                  tabIndex={isCopy ? -1 : 0}
+                  aria-hidden={isCopy || undefined}
+                  aria-label={`Open photo ${i + 1} of ${PHOTOS.length}`}
+                  className="group relative w-[280px] h-[380px] md:w-[350px] md:h-[480px] shrink-0 overflow-hidden rounded-[2.5rem] border border-[#d4af37]/30 shadow-[0_20px_50px_-15px_rgba(140,107,43,0.15)] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep"
+                >
+                  <span className="absolute inset-0 z-10 bg-black/10 transition-colors duration-700 group-hover:bg-transparent" />
                   <img
                     src={src}
                     alt={`${COUPLE_NAMES}, photo ${i + 1}`}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    className="w-full h-full object-cover object-center transition-transform duration-[2s] group-hover:scale-105"
                   />
-                </span>
-              </span>
-            </button>
-          </Reveal>
-        ))}
-      </div>
+                  <span className="pointer-events-none absolute inset-4 z-20 rounded-[2rem] border border-white/20 transition-all duration-700 group-hover:inset-6" />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </Reveal>
 
       {/* Enlarged photo */}
       <AnimatePresence>

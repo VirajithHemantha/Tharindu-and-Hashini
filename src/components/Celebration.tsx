@@ -76,10 +76,9 @@ export const Celebration: React.FC = () => {
 
           <Divider className="my-7" />
 
-          <p className="font-display text-4xl sm:text-5xl text-gold-deep">{WEDDING.venue.hotel.en}</p>
-          <p className="mt-2 font-elegant italic text-lg">{WEDDING.venue.city.en}</p>
-          <p lang="si" className="mt-1 font-sinhala text-base text-gold-deep">
-            {WEDDING.venue.hotel.si}, {WEDDING.venue.city.si}
+          <p className="font-display text-3xl sm:text-4xl leading-tight text-gold-deep text-balance">{WEDDING.venue.hotel.en}</p>
+          <p lang="si" className="mt-2 font-sinhala text-base text-gold-deep">
+            {WEDDING.venue.hotel.si}
           </p>
 
           <a

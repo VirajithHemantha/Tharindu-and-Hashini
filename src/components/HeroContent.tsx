@@ -77,10 +77,10 @@ export const HeroContent: React.FC = () => {
                 </span>
               </div>
               <p className="font-elegant italic font-semibold text-lg sm:text-xl">
-                {WEDDING.venue.hotel.en}, {WEDDING.venue.city.en}
+                {WEDDING.venue.hotel.en}
               </p>
               <p lang="si" className="mt-1 font-sinhala text-sm sm:text-base">
-                {WEDDING.dateLong.si} · {WEDDING.venue.hotel.si}, {WEDDING.venue.city.si}
+                {WEDDING.dateLong.si} · {WEDDING.venue.hotel.si}
               </p>
             </motion.div>
           </div>

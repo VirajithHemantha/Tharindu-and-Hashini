@@ -82,7 +82,7 @@ function LandingPage() {
       {/* Background Music */}
       <audio
         ref={audioRef}
-        src="/a-thousand-years.mp3"
+        src="/happy%20journey.mp3"
         loop
         onPlay={() => setIsMusicPlaying(true)}
         onPause={() => setIsMusicPlaying(false)}

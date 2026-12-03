@@ -1,6 +1,6 @@
 # Tharindu & Hashini — Wedding Invitation
 
-Friday, 15 January 2027 · Poruwa ceremony 9.20 AM · Celebration 10 AM – 3 PM · Ramada Hotel, Colombo
+Friday, 15 January 2027 · Poruwa ceremony 9.20 AM · Celebration 9 AM – 4 PM · Ramada by Wyndham Colombo
 
 All wedding details (names, parents, date, times, venue, English + Sinhala) live in
 `src/weddingConfig.ts`. Every section and the `/admin` page read from there.

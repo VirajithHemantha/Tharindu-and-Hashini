@@ -126,7 +126,7 @@ export const NoteFromUs: React.FC = () => {
               <p className="max-w-sm mx-auto mt-6">
                 on {WEDDING.dateLong.en}
                 <br />
-                at {WEDDING.venue.hotel.en}, {WEDDING.venue.city.en}
+                at {WEDDING.venue.hotel.en}
               </p>
 
               <Divider className="my-8" />

@@ -23,16 +23,17 @@ export const WEDDING = {
   dateDots: '15 . 01 . 2027',
 
   poruwaTime: { en: '9.20 AM', si: 'පෙ.ව. 9.20' },
-  receptionTime: { en: '10 AM – 3 PM', si: 'පෙ.ව. 10.00 – ප.ව. 3.00' },
+  receptionTime: { en: '9 AM – 4 PM', si: 'පෙ.ව. 9.00 – ප.ව. 4.00' },
 
   venue: {
-    hotel: { en: 'Ramada Hotel', si: 'රමාඩා හෝටලය' },
+    // The hotel name already includes the city, so don't append `city` after it.
+    hotel: { en: 'Ramada by Wyndham Colombo', si: 'රමාඩා බයි වින්ඩම් කොළඹ' },
     city: { en: 'Colombo', si: 'කොළඹ' },
-    /** "at Ramada Hotel, Colombo" as used inside a Sinhala sentence */
-    atSi: 'කොළඹ රමාඩා හෝටලයේදී',
+    /** "at Ramada by Wyndham Colombo" as used inside a Sinhala sentence */
+    atSi: 'කොළඹ රමාඩා බයි වින්ඩම් හෝටලයේදී',
     mapUrl:
       'https://www.google.com/maps/search/?api=1&query=' +
-      encodeURIComponent('Ramada Colombo, 30 Sir Mohamed Macan Markar Mawatha, Colombo 03'),
+      encodeURIComponent('Ramada by Wyndham Colombo, 30 Sir Mohamed Macan Markar Mawatha, Colombo 03'),
   },
 } as const;
 
