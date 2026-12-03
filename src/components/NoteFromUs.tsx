@@ -101,24 +101,24 @@ export const NoteFromUs: React.FC = () => {
                 ))}
 
                 <p className="relative not-italic leading-[1.25]">
-                  <span className={`${nameStyle} text-6xl sm:text-7xl`}>{WEDDING.groom.name}</span>
-                  <span className="block italic text-3xl text-gold">&amp;</span>
                   <span className={`${nameStyle} text-6xl sm:text-7xl`}>{WEDDING.bride.name}</span>
+                  <span className="block italic text-3xl text-gold">&amp;</span>
+                  <span className={`${nameStyle} text-6xl sm:text-7xl`}>{WEDDING.groom.name}</span>
                 </p>
               </div>
 
               {/* Parents (English) */}
               <div className="space-y-4 text-base sm:text-lg">
                 <p>
-                  <span className="block text-sm uppercase not-italic tracking-[0.25em] text-gold">Beloved son of</span>
-                  <span className="font-semibold text-gold-deep">
-                    {WEDDING.groom.father.en} &amp; {WEDDING.groom.mother.en}
-                  </span>
-                </p>
-                <p>
                   <span className="block text-sm uppercase not-italic tracking-[0.25em] text-gold">Beloved daughter of</span>
                   <span className="font-semibold text-gold-deep">
                     {WEDDING.bride.father.en} &amp; {WEDDING.bride.mother.en}
+                  </span>
+                </p>
+                <p>
+                  <span className="block text-sm uppercase not-italic tracking-[0.25em] text-gold">Beloved son of</span>
+                  <span className="font-semibold text-gold-deep">
+                    {WEDDING.groom.father.en} &amp; {WEDDING.groom.mother.en}
                   </span>
                 </p>
               </div>
@@ -134,13 +134,13 @@ export const NoteFromUs: React.FC = () => {
               {/* Sinhala invitation */}
               <div lang="si" className="not-italic font-sinhala text-[15px] sm:text-base leading-[1.9] text-[#5E4A22]">
                 <p>
-                  {WEDDING.groom.father.si} සහ {WEDDING.groom.mother.si}ගේ ආදරණීය පුත්
-                  <span className="block my-1 text-2xl sm:text-3xl font-semibold text-gold-deep">{WEDDING.groom.nameSi}</span>
+                  {WEDDING.bride.father.si} සහ {WEDDING.bride.mother.si}ගේ ආදරණීය දියණිය
+                  <span className="block my-1 text-2xl sm:text-3xl font-semibold text-gold-deep">{WEDDING.bride.nameSi}</span>
                 </p>
                 <p className="my-1 text-gold">සහ</p>
                 <p>
-                  {WEDDING.bride.father.si} සහ {WEDDING.bride.mother.si}ගේ ආදරණීය දියණිය
-                  <span className="block my-1 text-2xl sm:text-3xl font-semibold text-gold-deep">{WEDDING.bride.nameSi}</span>
+                  {WEDDING.groom.father.si} සහ {WEDDING.groom.mother.si}ගේ ආදරණීය පුත්
+                  <span className="block my-1 text-2xl sm:text-3xl font-semibold text-gold-deep">{WEDDING.groom.nameSi}</span>
                 </p>
                 <p className="mt-4">
                   අතර විවාහ මංගල්‍යය {WEDDING.dateLong.si} {WEDDING.venue.atSi} පැවැත්වේ.
@@ -163,7 +163,7 @@ export const NoteFromUs: React.FC = () => {
         >
           <span className="absolute inset-1.5 rounded-full border border-[#2E2208]/40" aria-hidden="true" />
           <span className="font-semibold text-2xl" aria-hidden="true">
-            {WEDDING.groom.name[0]}&amp;{WEDDING.bride.name[0]}
+            {WEDDING.bride.name[0]}&amp;{WEDDING.groom.name[0]}
           </span>
         </motion.div>
       </Reveal>

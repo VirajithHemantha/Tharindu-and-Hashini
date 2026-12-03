@@ -37,8 +37,8 @@ export const WEDDING = {
   },
 } as const;
 
-/** "Tharindu & Hashini" */
-export const COUPLE_NAMES = `${WEDDING.groom.name} & ${WEDDING.bride.name}`;
+/** "Hashini & Tharindu" (bride first) */
+export const COUPLE_NAMES = `${WEDDING.bride.name} & ${WEDDING.groom.name}`;
 
-/** "තරිඳු & හෂිනි" */
-export const COUPLE_NAMES_SI = `${WEDDING.groom.nameSi} & ${WEDDING.bride.nameSi}`;
+/** "හෂිනි & තරිඳු" (bride first) */
+export const COUPLE_NAMES_SI = `${WEDDING.bride.nameSi} & ${WEDDING.groom.nameSi}`;

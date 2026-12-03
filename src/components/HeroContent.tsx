@@ -44,7 +44,7 @@ export const HeroContent: React.FC = () => {
 
             <h1 aria-label={COUPLE_NAMES} className="font-display font-normal tracking-normal text-gold-deep leading-[1.15]">
               <motion.span {...rise(0.6)} className="block text-[clamp(3.25rem,18vw,6.5rem)] halo">
-                {WEDDING.groom.name}
+                {WEDDING.bride.name}
               </motion.span>
               <motion.span {...rise(0.8)} className="flex items-center justify-center gap-3 text-3xl sm:text-4xl text-gold">
                 <span className="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-gold" />
@@ -52,7 +52,7 @@ export const HeroContent: React.FC = () => {
                 <span className="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-gold" />
               </motion.span>
               <motion.span {...rise(1)} className="block text-[clamp(3.25rem,18vw,6.5rem)] halo">
-                {WEDDING.bride.name}
+                {WEDDING.groom.name}
               </motion.span>
             </h1>
             <motion.p {...rise(1.15)} lang="si" className="mt-1 font-sinhala font-medium text-lg sm:text-xl text-gold">

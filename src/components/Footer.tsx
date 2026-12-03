@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
         <div className="relative h-36 sm:h-44 overflow-hidden" aria-hidden="true">
           <Mandala className="absolute left-1/2 top-0 -translate-x-1/2 w-72 h-72 sm:w-[22rem] sm:h-[22rem]" />
           <span className="absolute inset-x-0 bottom-3 font-display text-5xl text-gold-deep halo">
-            {WEDDING.groom.name[0]} &amp; {WEDDING.bride.name[0]}
+            {WEDDING.bride.name[0]} &amp; {WEDDING.groom.name[0]}
           </span>
         </div>
 

@@ -46,7 +46,7 @@ ${link}
 Your presence would truly mean the world to us, and we would be honored to celebrate this beautiful moment together.
 
 With love,
-❤️ ${WEDDING.groom.name} & ${WEDDING.bride.name}`;
+❤️ ${WEDDING.bride.name} & ${WEDDING.groom.name}`;
 }
 
 export const AdminPage: React.FC = () => {
@@ -110,7 +110,7 @@ export const AdminPage: React.FC = () => {
           Generate Invitation
         </h1>
         <p className="text-center text-[#A0A0A0] text-sm mb-8">
-          {WEDDING.groom.name} &amp; {WEDDING.bride.name}
+          {WEDDING.bride.name} &amp; {WEDDING.groom.name}
         </p>
 
         <form onSubmit={handleGenerate} className="space-y-6">

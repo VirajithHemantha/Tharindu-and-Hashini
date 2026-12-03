@@ -1,5 +1,5 @@
 /**
- * Tharindu & Hashini — Wedding RSVP + Wishes → Google Sheets
+ * Hashini & Tharindu — Wedding RSVP + Wishes → Google Sheets
  *
  * Spreadsheet:
  * https://docs.google.com/spreadsheets/d/1rUwwDp-wdimsDfpBfqaI6lD2GUNa9nmwE-Bur2EgASo/edit
@@ -178,7 +178,7 @@ function ensureSummary(ss) {
   const sheet = ss.insertSheet(SUMMARY_SHEET);
 
   const rows = [
-    ['Tharindu & Hashini — Responses', ''],
+    ['Hashini & Tharindu — Responses', ''],
     ['Attending (responses)', '=COUNTIF(RSVP!C2:C,"Attending")'],
     ['Total guests attending', '=SUMIF(RSVP!C2:C,"Attending",RSVP!D2:D)'],
     ['Not attending', '=COUNTIF(RSVP!C2:C,"Not Attending")'],
