@@ -82,7 +82,7 @@ function LandingPage() {
       {/* Background Music */}
       <audio
         ref={audioRef}
-        src="/happy%20journey.mp3"
+        src="/hetaka-mangala-mudu-da-mahiru-senarathne-yashodha-medagedara%20(1).mp3"
         loop
         onPlay={() => setIsMusicPlaying(true)}
         onPause={() => setIsMusicPlaying(false)}
