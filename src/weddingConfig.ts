@@ -12,7 +12,7 @@ export const WEDDING = {
   bride: {
     name: 'Hashini',
     nameSi: 'හෂිනි',
-    father: { en: 'Mr. Samarawickrama Gamachchige Piyasena', si: 'සමරවික්‍රම ගමච්චිගේ පියසේන මහතා' },
+    father: { en: 'Mr. Samarawickrama Gamachchige Piyasena', si: 'සමරවික්‍රම ගමාච්චිගේ පියසේන මහතා' },
     mother: { en: 'Mrs. Oruwalage Damayanthi Perera', si: 'ඔරුවලගේ දමයන්ති පෙරේරා මහත්මිය' },
   },
 
@@ -27,10 +27,11 @@ export const WEDDING = {
 
   venue: {
     // The hotel name already includes the city, so don't append `city` after it.
-    hotel: { en: 'Ramada by Wyndham Colombo', si: 'රමාඩා බයි වින්ඩම් කොළඹ' },
+    // Sinhala leaves out "by Wyndham" (client's request).
+    hotel: { en: 'Ramada by Wyndham Colombo', si: 'කොළඹ රමාඩා හෝටලය' },
     city: { en: 'Colombo', si: 'කොළඹ' },
-    /** "at Ramada by Wyndham Colombo" as used inside a Sinhala sentence */
-    atSi: 'කොළඹ රමාඩා බයි වින්ඩම් හෝටලයේදී',
+    /** "at the Ramada Hotel premises, Colombo" as used inside a Sinhala sentence */
+    atSi: 'කොළඹ රමාඩා හෝටල් පරිශ්‍රයේදී',
     mapUrl:
       'https://www.google.com/maps/search/?api=1&query=' +
       encodeURIComponent('Ramada by Wyndham Colombo, 30 Sir Mohamed Macan Markar Mawatha, Colombo 03'),
